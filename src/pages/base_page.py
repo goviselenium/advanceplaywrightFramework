@@ -13,5 +13,4 @@ class BasePage:
     self.log = create_logger(scope)
 
   def goto(self, relative_path: str) -> None:
-    self.page.goto(relative_path)
-    self.page.wait_for_load_state("domcontentloaded")
+    self.page.goto(relative_path, wait_until="domcontentloaded")

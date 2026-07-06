@@ -8,7 +8,7 @@ from pages.base_page import BasePage
 
 
 class CheckoutCompletePage(BasePage):
-  PATH = "/playwright/ttacart/checkout-complete.html"
+  PATH = "/playwright/ttacart/checkout-complete"
 
   def __init__(self, page: Page) -> None:
     super().__init__(page, "CheckoutCompletePage")
@@ -18,7 +18,7 @@ class CheckoutCompletePage(BasePage):
     self._back_home_button: Locator = page.locator('[data-test="back-to-products"]')
 
   def assert_loaded(self) -> None:
-    expect(self.page).to_have_url(re.compile(r"checkout-complete(\.html)?$"))
+    expect(self.page).to_have_url(re.compile(r"checkout-complete(?:\.html)?/?$"))
     expect(self._title).to_contain_text("Checkout: Complete!")
 
   def assert_order_complete(self) -> None:

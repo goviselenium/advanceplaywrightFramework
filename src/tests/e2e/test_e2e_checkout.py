@@ -37,8 +37,8 @@ class TestCheckout:
     customer = DataGenerator.checkout_customer()
 
     def step_inventory() -> None:
-      log.info("Step 2: navigating to the inventory page")
-      inventory_page.open()
+      log.info("Step 2: verifying the inventory page after login")
+      inventory_page.assert_loaded()
 
     visual_step(page, "Go to the inventory page", step_inventory, test_id)
 

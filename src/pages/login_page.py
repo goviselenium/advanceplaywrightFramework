@@ -1,5 +1,7 @@
 """TTACart login screen."""
 
+import re
+
 from playwright.sync_api import Locator, Page
 
 from pages.base_page import BasePage
@@ -24,3 +26,5 @@ class LoginPage(BasePage):
     self.el.fill(self._username_input, username)
     self.el.fill(self._password_input, password)
     self.el.click(self._login_button)
+    self.page.wait_for_url(re.compile(r"/inventory(?:\.html)?/?$"), timeout=30_000)
+    self.page.wait_for_load_state("domcontentloaded")

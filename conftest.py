@@ -25,13 +25,7 @@ def browser_type_launch_args() -> dict:
 
 @pytest.fixture(scope="session")
 def browser_context_args(base_url: str) -> dict:
-  return {
-    "base_url": base_url,
-    "extra_http_headers": {
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-    },
-  }
+  return {"base_url": base_url}
 
 
 @pytest.fixture(scope="session")

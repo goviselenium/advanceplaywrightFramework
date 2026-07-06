@@ -8,7 +8,7 @@ from pages.base_page import BasePage
 
 
 class ItemDetailPage(BasePage):
-  PATH = "/playwright/ttacart/inventory-item.html"
+  PATH = "/playwright/ttacart/inventory-item"
 
   def __init__(self, page: Page) -> None:
     super().__init__(page, "ItemDetailPage")
@@ -35,7 +35,7 @@ class ItemDetailPage(BasePage):
     return self.el.get_text(self._item_name)
 
   def assert_loaded(self, item_id: str) -> None:
-    expect(self.page).to_have_url(re.compile(rf"inventory-item\.html\?id={item_id}"))
+    expect(self.page).to_have_url(re.compile(rf"inventory-item(?:\.html)?\?id={item_id}"))
     expect(self._item_name).to_be_visible()
 
   def open_by_id(self, item_id: str) -> None:

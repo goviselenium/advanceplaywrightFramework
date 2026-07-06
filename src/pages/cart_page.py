@@ -6,7 +6,7 @@ from pages.base_page import BasePage
 
 
 class CartPage(BasePage):
-  PATH = "/playwright/ttacart/cart.html"
+  PATH = "/playwright/ttacart/cart"
 
   def __init__(self, page: Page) -> None:
     super().__init__(page, "CartPage")

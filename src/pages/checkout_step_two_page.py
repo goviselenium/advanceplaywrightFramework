@@ -7,7 +7,7 @@ from utils.element_locator import parse_money
 
 
 class CheckoutStepTwoPage(BasePage):
-  PATH = "/playwright/ttacart/checkout-step-two.html"
+  PATH = "/playwright/ttacart/checkout-step-two"
 
   def __init__(self, page: Page) -> None:
     super().__init__(page, "CheckoutStepTwoPage")

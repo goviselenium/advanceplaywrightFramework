@@ -7,7 +7,7 @@ from utils.data_generator import CheckoutCustomer
 
 
 class CheckoutStepOnePage(BasePage):
-  PATH = "/playwright/ttacart/checkout-step-one.html"
+  PATH = "/playwright/ttacart/checkout-step-one"
 
   def __init__(self, page: Page) -> None:
     super().__init__(page, "CheckoutStepOnePage")
