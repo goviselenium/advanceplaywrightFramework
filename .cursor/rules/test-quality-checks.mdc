@@ -1,7 +1,7 @@
 ---
-description: Enforce typecheck + lint after every test change
-globs: src/tests/**/*.ts, src/tests/**/*.tsx
-alwaysApply: true
+description: Test quality checks for Playwright Python framework
+globs: src/tests/**
+alwaysApply: false
 ---
 
 # Test Quality Checks
@@ -9,16 +9,15 @@ alwaysApply: true
 After ANY change in `src/tests/**`, you MUST run:
 
 ```bash
-npm run typecheck
-npm run lint
+mypy src
+ruff check src
 ```
 
 Both must pass (exit 0). Do not report work complete until verified.
 
 ## Test conventions
 
-- Tag every test: `@p0`, `@p1`, `@e2e`, `@smoke`, or `@lor`.
-- No `test.only` / `test.skip` without ticket reference.
+- Tag every test: `@pytest.mark.p0`, `@pytest.mark.p1`, `@pytest.mark.e2e`, `@pytest.mark.smoke`, or `@pytest.mark.lor`.
+- No `pytest.mark.skip` without ticket reference.
 - Page Object Model — no raw selectors in specs.
-- Use `logger` from `@utils/logger` instead of `console.log`.
-- Use path aliases (`@pages`, `@utils`, etc.) — no `../../../` imports.
+- Use `logger` from `utils.logger` instead of `print`.

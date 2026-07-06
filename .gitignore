@@ -1,7 +1,16 @@
-# Node
-node_modules/
-npm-debug.log
-yarn-error.log
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
 
 # Playwright
 /test-results/
@@ -17,12 +26,8 @@ yarn-error.log
 # TTA Custom Reporter
 /tta-report/
 
-# Winston logs
+# Logs
 /logs/
-
-# TypeScript build
-/dist/
-*.tsbuildinfo
 
 # Env / secrets
 .env
