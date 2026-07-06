@@ -9,8 +9,8 @@
 After ANY test file change, you MUST run:
 
 ```bash
-npm run typecheck
-npm run lint
+mypy src
+ruff check src
 ```
 
 Both must pass (exit 0) before reporting task complete. See [rules/test-quality-checks.md](./rules/test-quality-checks.md).
@@ -19,12 +19,12 @@ Both must pass (exit 0) before reporting task complete. See [rules/test-quality-
 
 - `src/api/` — API clients
 - `src/config/` — env/config loaders
-- `src/fixtures/` — Playwright fixtures
+- `conftest.py` — pytest fixtures
 - `src/pages/` — Page Objects
-- `src/testdata/` — CSV/JSON/XLSX test data
-- `src/tests/` — spec files
+- `src/testdata/` — test data factories and schemas
+- `src/tests/` — pytest spec files
 - `src/utils/` — helpers (logger, CustomReporter)
 
-## Path aliases (tsconfig)
+## Imports
 
-`@api/*`, `@config/*`, `@fixtures/*`, `@pages/*`, `@testdata/*`, `@tests/*`, `@utils/*`
+Use package imports from `src/` (`from pages...`, `from utils...`, etc.).

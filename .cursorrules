@@ -1,6 +1,6 @@
 # Cursor Rules — AdvancePlaywrightFramework1x
 
-Playwright TypeScript framework. Page Object Model + fixtures + tags.
+Playwright Python framework. Page Object Model + pytest fixtures + markers.
 
 ## Hard rules
 
@@ -9,8 +9,8 @@ Playwright TypeScript framework. Page Object Model + fixtures + tags.
 After ANY test file change, MUST run:
 
 ```bash
-npm run typecheck
-npm run lint
+mypy src
+ruff check src
 ```
 
 Both must pass (exit 0) before reporting work complete.
@@ -19,30 +19,23 @@ Both must pass (exit 0) before reporting work complete.
 
 - `src/api/` — API clients
 - `src/config/` — env/config loaders
-- `src/fixtures/` — Playwright fixtures
+- `conftest.py` — pytest fixtures
 - `src/pages/` — Page Objects
-- `src/testdata/` — CSV/JSON/XLSX test data
+- `src/testdata/` — data factories and schemas
 - `src/tests/` — spec files
 - `src/utils/` — helpers (logger, CustomReporter)
 
-## Path aliases (tsconfig)
-
-`@api/*`, `@config/*`, `@fixtures/*`, `@pages/*`, `@testdata/*`, `@tests/*`, `@utils/*`
-
-Use aliases — no `../../../` relative imports.
-
 ## Test conventions
 
-- Every test carries a tag: `@p0`, `@p1`, `@e2e`, `@smoke`, `@lor`.
-- No `test.only` / `test.skip` without ticket reference.
+- Every test carries a marker: `@pytest.mark.p0`, `@pytest.mark.p1`, `@pytest.mark.e2e`, `@pytest.mark.smoke`, `@pytest.mark.lor`.
+- No `pytest.mark.skip` without ticket reference.
 - Use Page Object Model — no raw selectors in spec files.
-- Use `logger` from `@utils/logger` instead of `console.log`.
+- Use `logger` from `utils.logger` instead of `print`.
 
-## NPM scripts
+## Commands
 
-`test`, `test:ui`, `test:chromium`, `test:firefox`, `test:webkit`, `test:debug`,
-`test:p0`, `test:p1`, `test:e2e`, `test:lor`, `test:report`,
-`typecheck`, `lint`, `lint:fix`, `format`, `format:check`, `build`, `clean`.
+`pytest`, `pytest -m p0`, `pytest -m e2e`, `pytest -m api`, `pytest -m ui`,
+`mypy src`, `ruff check src`, `ruff format src`.
 
 ## Full rules
 

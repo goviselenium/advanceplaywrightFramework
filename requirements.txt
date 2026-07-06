@@ -1,0 +1,11 @@
+playwright>=1.60.0
+pytest>=8.0.0
+pytest-playwright>=0.6.0
+pytest-order>=1.2.0
+python-dotenv>=1.0.0
+Faker>=24.0.0
+jsonschema[format]>=4.21.0
+jsonpath-ng>=1.6.0
+allure-pytest>=2.13.0
+ruff>=0.4.0
+mypy>=1.10.0
