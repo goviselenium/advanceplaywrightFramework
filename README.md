@@ -49,6 +49,8 @@ AdvancePlaywrightFramework1x/
 
 ## Quick Start
 
+See the full **[User Guide](./docs/USER_GUIDE.md)** for setup, writing tests, fixtures, reporting, and troubleshooting.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
