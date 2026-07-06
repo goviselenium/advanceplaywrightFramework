@@ -83,6 +83,10 @@ class CustomTTAReporter implements Reporter {
     private runningTests: Map<string, TestData> = new Map();
     private completedTestIds: Set<string> = new Set();
 
+    private getReportName(): string {
+        return process.env.REPORT_NAME || 'placeholder';
+    }
+
     onBegin(config: FullConfig, suite: Suite): void {
         const now = new Date();
         this.runId = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
@@ -600,10 +604,11 @@ class CustomTTAReporter implements Reporter {
         const html = this.generateHTML();
         fs.writeFileSync(this.outputFile, html);
 
+        const reportName = this.getReportName();
         const indexPath = path.join(reportDir, 'index.html');
         const latestRedirect = `<!DOCTYPE html>
 <html><head><meta http-equiv="refresh" content="0;url=${path.basename(this.outputFile)}">
-<title>TTA Report - Latest</title></head>
+<title>${reportName} Report - Latest</title></head>
 <body><p>Redirecting to <a href="${path.basename(this.outputFile)}">latest report</a>...</p></body></html>`;
         fs.writeFileSync(indexPath, latestRedirect);
 
@@ -611,6 +616,7 @@ class CustomTTAReporter implements Reporter {
     }
 
     private generateHistoryPage(reportDir: string): void {
+        const reportName = this.getReportName();
         const files = fs.readdirSync(reportDir)
             .filter(f => f.startsWith('report_') && f.endsWith('.html'))
             .sort()
@@ -620,7 +626,7 @@ class CustomTTAReporter implements Reporter {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>TTA Report History</title>
+    <title>${reportName} Report History</title>
     <style>
         body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; padding: 20px; }
         .header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 8px; }
@@ -634,7 +640,7 @@ class CustomTTAReporter implements Reporter {
     </style>
 </head>
 <body>
-    <div class="header"><h1>📊 TTA Report History</h1><p>The Testing Academy - Playwright Framework</p></div>
+    <div class="header"><h1>📊 ${reportName} Report History</h1><p>The Testing Academy - Playwright Framework</p></div>
     <div class="report-list">
         ${files.map((f, i) => {
             const match = f.match(/report_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})\.html/);
@@ -652,6 +658,7 @@ class CustomTTAReporter implements Reporter {
     }
 
     private generateHTML(): string {
+        const reportName = this.getReportName();
         const browserName = this.config.projects[0]?.name || 'chrome';
         const platform = process.platform === 'darwin' ? 'Mac' : process.platform === 'win32' ? 'Windows' : 'Linux';
 
@@ -660,14 +667,14 @@ class CustomTTAReporter implements Reporter {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTA Automation Report</title>
+    <title>${reportName} Automation Report</title>
     <style>
         ${this.getStyles()}
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>🎭 TTA Automation Report</h1>
+        <h1>🎭 ${reportName} Automation Report</h1>
         <p class="header-subtitle">The Testing Academy - Playwright Framework</p>
     </div>
 
